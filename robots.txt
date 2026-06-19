@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theubi667.github.io/m-web-i-game-com-cn/sitemap.xml

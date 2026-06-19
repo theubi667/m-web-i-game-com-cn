@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>爱游戏 · 发现好玩的开始</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #fdefe6 0%, #fce4d6 40%, #fadbc8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            color: #2e241b;
+        }
+        .container {
+            max-width: 820px;
+            width: 100%;
+        }
+        .card {
+            background: #fffcf8;
+            border-radius: 36px;
+            box-shadow: 0 12px 28px rgba(180, 100, 50, 0.12), 0 4px 12px rgba(200, 120, 70, 0.08);
+            padding: 2.5rem 2.2rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 18px 36px rgba(180, 90, 40, 0.15);
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(130deg, #b4592c, #d4834a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #6b4f3a;
+            margin-top: 0.2rem;
+            border-left: 5px solid #d4834a;
+            padding-left: 1.2rem;
+        }
+        .hero-tagline {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+        }
+        .hero-tagline span {
+            background: #f1e3d8;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            color: #4e382a;
+        }
+        h2 {
+            font-size: 1.7rem;
+            margin-bottom: 1.5rem;
+            color: #3f2d20;
+            display: inline-block;
+            border-bottom: 3px solid #edc9b0;
+            padding-bottom: 0.3rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .feature-item {
+            background: #fcf6f0;
+            border-radius: 24px;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid #f2ddcd;
+        }
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #7a4d2e;
+        }
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #4b392b;
+        }
+        .scene-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.2rem;
+        }
+        .scene-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #edd8c6;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+        .scene-list li::before {
+            content: "▹";
+            color: #d4834a;
+            font-weight: bold;
+        }
+        .faq-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #edd8c6;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #583d2a;
+            margin-bottom: 0.2rem;
+        }
+        .faq-a {
+            color: #4f3b2d;
+            font-size: 0.95rem;
+        }
+        .link-block {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+        .link-block a {
+            display: inline-block;
+            background: #d4834a;
+            color: #fffcf8;
+            text-decoration: none;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(200, 110, 50, 0.25);
+        }
+        .link-block a:hover {
+            background: #b96f3a;
+            transform: scale(1.02);
+        }
+        .inline-link {
+            color: #b4592c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #d4834a;
+            padding-bottom: 1px;
+        }
+        .inline-link:hover {
+            color: #813f1f;
+        }
+        .footer-note {
+            margin-top: 1.8rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #735a48;
+        }
+        .footer-note a {
+            color: #6b452b;
+            text-decoration: none;
+        }
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 640px) {
+            body { padding: 1.2rem 0.8rem; }
+            .card { padding: 1.8rem 1.2rem; border-radius: 28px; }
+            h1 { font-size: 2.1rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 1rem; }
+            .hero-tagline span { font-size: 0.85rem; }
+        }
+        @media (max-width: 400px) {
+            .card { padding: 1.4rem 0.9rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Hero 区 -->
+    <div class="card">
+        <h1>爱游戏 · 发现好玩的开始</h1>
+        <div class="hero-sub">轻松辨别一个网站的价值，从第一眼开始。</div>
+        <p style="margin-top: 1.6rem; font-size: 1.05rem; color: #3f2d20;">
+            打开一个页面，你首先想知道的就是——这里能做什么？<br>
+            <a href="https://m-web-i-game.com.cn" class="inline-link">爱游戏</a> 的定位非常清晰：围绕游戏内容、工具与社区，提供一处让玩家快速找到所需的信息聚合地。没有复杂入口，没有模糊包装，你看到的，就是你能用到的。
+        </p>
+        <div class="hero-tagline">
+            <span>🎮 游戏资讯</span>
+            <span>📦 实用工具</span>
+            <span>💬 玩家交流</span>
+            <span>🔍 内容筛选</span>
+        </div>
+    </div>
+
+    <!-- 优势区：为什么值得留意 -->
+    <div class="card">
+        <h2>为什么值得留意</h2>
+        <div class="grid-2">
+            <div class="feature-item">
+                <h3>一目了然的结构</h3>
+                <p>从首页就能判断网站是否匹配你的需求。模块分区清晰，不靠堆砌关键词吸引注意。</p>
+            </div>
+            <div class="feature-item">
+                <h3>贴近日常的选题</h3>
+                <p>内容围绕玩家实际遇到的场景展开，不空谈概念，不堆叠术语，读起来不累。</p>
+            </div>
+            <div class="feature-item">
+                <h3>轻量但够用</h3>
+                <p>没有多余装饰或强制跳转，信息密度适中。适合想快速确认网站价值的访客。</p>
+            </div>
+            <div class="feature-item">
+                <h3>持续更新的节奏</h3>
+                <p>内容保持活跃，而非一次性的介绍页。你可以把它当作一个常来的参考点。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 说明区：谁适合用，用来做什么 -->
+    <div class="card">
+        <h2>这里可以帮你做什么</h2>
+        <ul class="scene-list">
+            <li>想了解某款游戏的基础信息？直接在站内查找，不用跳转多个页面。</li>
+            <li>需要一些游戏设置或技巧上的小提示？内容以实用为导向，不啰嗦。</li>
+            <li>想看看其他玩家对同一款游戏的看法？讨论区氛围偏向就事论事。</li>
+            <li>平时不常逛社区，但希望有一个干净的地方偶尔获取资讯？这里节奏刚好。</li>
+        </ul>
+        <p style="margin-top: 1rem; color: #4f3b2d; font-size: 0.95rem;">
+            每个板块都围绕玩家真实遇到的问题设计，比如“这个游戏好不好上手”“有哪些值得留意的细节”。你可以直接通过 <a href="https://m-web-i-game.com.cn" class="inline-link">爱游戏</a> 快速得到线索，而不是淹没在信息流里。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要区 -->
+    <div class="card">
+        <h2>一些你可能想问的</h2>
+        <div class="faq-item">
+            <div class="faq-q">这个网站主要面向哪类玩家？</div>
+            <div class="faq-a">没有严格门槛。内容兼顾轻度玩家和有一定经验的玩家，不过分硬核，也不过于基础。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">内容是自己原创还是聚合？</div>
+            <div class="faq-a">以原创整理和实用筛选为主，同时也会收录社区中有价值的讨论，减少重复信息。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">需要注册才能浏览全部内容吗？</div>
+            <div class="faq-a">大部分内容可直接访问，部分互动功能可能需要简单注册。具体以页面提示为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">更新频率怎么样？</div>
+            <div class="faq-a">保持稳定的节奏，不会长期不更新，也不会一天刷屏。你可以偶尔回来看看。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div style="text-align: center; margin: 1rem 0 0.5rem;">
+        <div class="link-block">
+            <a href="https://m-web-i-game.com.cn">爱游戏</a>
+        </div>
+        <div class="footer-note">
+            <a href="https://m-web-i-game.com.cn" style="border-bottom: 1px dotted #b96f3a;">爱游戏</a> · 一个让游戏信息更清晰的地方<br>
+            <span style="font-size: 0.85rem; color: #8a705c;">页面仅供介绍参考，以实际网站为准</span>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
