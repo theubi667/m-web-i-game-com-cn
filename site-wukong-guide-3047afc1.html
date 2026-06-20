@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悟空体育 · 轻量导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f1f3f5;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1.5rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ---- 顶部导航 ---- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #dce1e7;
+            margin-bottom: 2.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            color: #1e293b;
+        }
+
+        .logo span {
+            color: #106a5c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #106a5c;
+        }
+
+        /* ---- hero / 核心介绍 ---- */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03), 0 4px 18px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e6eaef;
+            margin-bottom: 2.8rem;
+        }
+
+        .hero-card h1 {
+            font-size: 2.2rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.1rem;
+            line-height: 1.2;
+        }
+
+        .hero-card h1 i {
+            font-style: normal;
+            background: #eef6f3;
+            padding: 0.1rem 0.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #106a5c;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: #334155;
+            max-width: 82%;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-desc a {
+            color: #106a5c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #9bc0b5;
+        }
+
+        .hero-desc a:hover {
+            border-bottom: 1px solid #106a5c;
+        }
+
+        .hero-meta {
+            margin-top: 1.6rem;
+            display: flex;
+            gap: 1.2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #eef1f5;
+            padding-top: 1.3rem;
+        }
+
+        /* ---- 三个场景模块 ---- */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.6rem 2rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: transform 0.1s ease, box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+            border-color: #cdd5df;
+        }
+
+        .scene-card h3 {
+            font-size: 1.2rem;
+            font-weight: 550;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e293b;
+        }
+
+        .scene-card h3 .badge {
+            background: #e4edf0;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            color: #2c5f53;
+        }
+
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #3f4a5a;
+            margin-bottom: 0.4rem;
+        }
+
+        .scene-note {
+            margin-top: 0.8rem;
+            font-size: 0.88rem;
+            color: #5f6c7e;
+            background: #f7f9fb;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            border-left: 3px solid #b7cdc4;
+        }
+
+        /* ---- 常见说明 (FAQ 摘要) ---- */
+        .faq-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem 2.5rem 2.5rem;
+            border: 1px solid #e3e8ef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2.2rem;
+        }
+
+        .faq-section h2 {
+            font-size: 1.4rem;
+            font-weight: 540;
+            margin-bottom: 1.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #e6eaef;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 510;
+            color: #1e293b;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .faq-a {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .faq-a a {
+            color: #106a5c;
+            text-decoration: none;
+            border-bottom: 1px solid #cbdcd4;
+        }
+
+        .faq-a a:hover {
+            border-bottom: 1px solid #106a5c;
+        }
+
+        /* ---- 页脚 / 延伸 ---- */
+        .footer-note {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.9rem;
+            color: #5f6b7a;
+            padding-top: 0.2rem;
+            border-top: 1px solid #e2e7ed;
+            margin-top: 0.6rem;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-note a {
+            color: #3b6a5e;
+            text-decoration: none;
+            border-bottom: 1px dotted #b3cbc1;
+        }
+
+        .footer-note a:hover {
+            border-bottom: 1px solid #3b6a5e;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #556573;
+        }
+
+        /* ---- 响应式 ---- */
+        @media (max-width: 820px) {
+            .scenes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-card {
+                padding: 2.2rem 1.8rem;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 1.2rem 1rem 3rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1.2rem 1.5rem;
+            }
+
+            .hero-card h1 {
+                font-size: 1.7rem;
+            }
+
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .faq-section {
+                padding: 1.6rem 1.4rem 1.8rem;
+            }
+
+            .footer-note {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo"><span>悟空</span>体育</div>
+        <div class="nav-links">
+            <a href="#">日常查询</a>
+            <a href="#">对照参考</a>
+            <a href="#">延伸阅读</a>
+        </div>
+    </nav>
+
+    <!-- 核心介绍 hero -->
+    <div class="hero-card">
+        <h1>信息索引 · <i>悟空体育</i></h1>
+        <div class="hero-desc">
+            一个围绕赛事信息与运动数据展开的轻量导航，适合日常快速查阅、横向对比和延伸探索。
+            这里不提供直播或实时比分，而是将分散的资讯入口、规则说明与背景整理在一起，
+            方便你在需要时随手翻看。有关更完整的资源索引，可以前往
+            <a href="https://site-wukong.com">悟空体育</a> 浏览持续更新的内容。
+        </div>
+        <div class="hero-meta">
+            <span>📋 聚合式条目</span>
+            <span>⚖️ 对照视角</span>
+            <span>📎 延伸备注</span>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid">
+        <div class="scene-card">
+            <h3>📆 日常查询 <span class="badge">快速定位</span></h3>
+            <p>赛事分类、阶段说明、常见术语——这些反复出现的问题值得一个安静的查阅角落。
+            没有弹窗和推送，只有条目化的内容，像一本放在桌上的手册。</p>
+            <div class="scene-note">例如：赛制图解、队伍编号对照、积分规则摘要。</div>
+        </div>
+        <div class="scene-card">
+            <h3>🔁 对照参考 <span class="badge">并列比较</span></h3>
+            <p>不同赛季的数据变化、规则修订、阵容更替……站在旁边看，才能注意到那些容易被忽略的细节。
+            模块按主题分组，方便左右参照。</p>
+            <div class="scene-note">例如：历年小组赛出线条件对比、主客场统计口径差异。</div>
+        </div>
+        <div class="scene-card">
+            <h3>📖 延伸阅读 <span class="badge">背景脉络</span></h3>
+            <p>每项运动背后都有故事，体育史、战术演变、知名场馆的来龙去脉。
+            这一部分收录短文和摘要，适合在赛事间隙随手翻看。</p>
+            <div class="scene-note">例如：记分牌变迁、冷门规则由来、著名逆转的战术分析。</div>
+        </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <div class="faq-section">
+        <h2>常见说明 · 摘要</h2>
+        <div class="faq-item">
+            <span class="faq-q">问：内容更新频率如何？</span>
+            <div class="faq-a">信息按赛季和重大规则变动进行修订，平时以收录和整理为主。
+            不会每日刷新，但会保证引用来源的时效性。如有疑问，可参考 <a href="https://site-wukong.com">悟空体育</a> 上的版本说明。</div>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">问：页面内数据来自哪里？</span>
+            <div class="faq-a">主要基于公开的赛事文档、协会公告及多家体育媒体综合整理，
+            每一条目均附有简要出处或对照链接。不包含未经核实的个人推测。</div>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">问：想查阅更详细的历史记录，去哪里找？</span>
+            <div class="faq-a">你可以直接访问 <a href="https://site-wukong.com">悟空体育</a> 的归档页面，
+            那里保存了更完整的历年赛程、统计表格与规则修订史。</div>
+        </div>
+    </div>
+
+    <!-- 底部延伸 -->
+    <div class="footer-note">
+        <span class="tagline">—— 从查询、对照到延伸，保持简单 ——</span>
+        <span>
+            <a href="https://site-wukong.com">悟空体育</a> · 聚合参考
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
